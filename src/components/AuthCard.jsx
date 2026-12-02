@@ -124,11 +124,16 @@ export default function AuthCard({ modeAwal = 'masuk' }) {
         options: { data: { nama, nim } },
       })
       if (error) {
-        setError(
-          error.message.includes('Database error')
-            ? 'Email ini tidak diizinkan. Gunakan email kampus.'
-            : error.message
-        )
+  setError(
+    error.message.includes('Database error')
+      ? 'Email ini tidak diizinkan. Gunakan email kampus.'
+      : error.message
+  )
+} else if (data.user && data.user.identities?.length === 0) {
+  // Email sudah terdaftar (misalnya lewat Google)
+  setMode('masuk')
+  setInfo('Email ini sudah terdaftar. Masuk dengan Google, atau klik "Lupa password" untuk membuat password.')
+} else if (!data.session) {
       } else if (!data.session) {
         // Verifikasi email aktif: pengguna harus klik tautan di emailnya dulu
         setMode('masuk')
