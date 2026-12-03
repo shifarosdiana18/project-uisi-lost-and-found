@@ -336,7 +336,7 @@ export default function Home() {
                 Menghubungkan Kembali Barang Berharga dengan Pemiliknya di Lingkungan UISI
               </h2>
               <p>
-                UISI Temu.in adalah platform pusat informasi Lost &amp; Found resmi bagi
+                UISI Lost and Found adalah platform informasi resmi bagi
                 seluruh Keluarga Mahasiswa (KM) Universitas Internasional Semen Indonesia.
                 Sistem ini hadir untuk menggantikan penyebaran informasi barang hilang yang
                 tersebar di berbagai grup pesan, sehingga proses pelaporan, pencarian, dan

@@ -6968,3 +6968,64 @@ textarea.pg-input { resize: vertical; min-height: 120px; }
   .faq-trek { animation: none; }
   .faq-kartu.dobel { display: none; }
 }
+/* ===== Form Lapor Barang: satu kolom lurus ===== */
+.lb-pop { max-width: 560px; }
+
+/* semua bidang tersusun ke bawah, satu per baris */
+.lb-pop .lb-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lb-pop .lb-field,
+.lb-pop .lb-penuh {
+  grid-column: auto;
+  width: 100%;
+}
+
+/* kampus dan lokasi juga ditumpuk, bukan berdampingan */
+.lb-pop .lb-dua {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* jenis laporan: dua tombol sama lebar */
+.lb-pop .lb-jenis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* tombol bawah: Kirim di atas, Batal di bawah (mudah dijangkau di HP) */
+.lb-pop .lb-aksi {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 10px;
+}
+.lb-pop .lb-aksi button { width: 100%; }
+
+@media (max-width: 700px) {
+  .lb-pop { max-width: none; }
+}
+/* ===== Edit Laporan: tampilan sama dengan form Lapor ===== */
+.lb-halaman {
+  max-width: 560px;
+  margin: 24px auto 48px;
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: #14264a;
+}
+.lb-halaman .lb-kartu { grid-template-columns: 1fr; margin: 0; }
+
+.lb-halaman .lb-grid { display: flex; flex-direction: column; gap: 18px; }
+.lb-halaman .lb-field,
+.lb-halaman .lb-penuh { grid-column: auto; width: 100%; }
+.lb-halaman .lb-dua { display: flex; flex-direction: column; gap: 12px; }
+
+.lb-halaman .lb-aksi { display: flex; flex-direction: column-reverse; gap: 10px; }
+.lb-halaman .lb-aksi button { width: 100%; }
+
+@media (max-width: 700px) {
+  .lb-halaman { margin: 0; max-width: none; }
+  .lb-halaman .lb-kartu { border-radius: 0; }
+}
