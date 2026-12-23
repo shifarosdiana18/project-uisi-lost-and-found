@@ -199,7 +199,8 @@ export default function Navbar() {
             aria-label="Menu"
             onClick={() => { setBuka(!buka); setBukaNotif(false) }}
           >
-            <MoreVertical size={22} />
+            <MoreVertical size={22} className="hp-sembunyi" />
+            <Menu size={28} className="hp-ikon" />
           </button>
 
           {buka && (

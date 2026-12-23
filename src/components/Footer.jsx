@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
-import { Mail, Phone, MapPin, Clock } from 'lucide-react'
+import {
+  Mail, Phone, MapPin, Clock, Home, FileText, HelpCircle, ArrowUp,
+} from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
 export default function Footer() {
@@ -65,6 +67,39 @@ export default function Footer() {
       <div className="footer-bawah">
         &copy; {new Date().getFullYear()} UISI Lost &amp; Found. Universitas Internasional Semen Indonesia.
       </div>
+
+      {/* Footer ringkas: hanya tampil di HP, di dashboard */}
+      {!tamu && (
+        <div className="hp-footer">
+          <div className="hp-footer-atas">
+            <div className="hp-footer-logo">
+              <img src="/logo-uisi.png" alt="UISI" />
+            </div>
+            <div className="hp-footer-teks">
+              <strong>UISI Lost &amp; Found</strong>
+              <p>
+                Platform untuk melaporkan dan mencari barang hilang di lingkungan
+                Universitas Internasional Semen Indonesia.
+              </p>
+            </div>
+            <button
+              type="button"
+              className="hp-keatas"
+              aria-label="Kembali ke atas"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
+              <ArrowUp size={22} />
+            </button>
+          </div>
+          <nav className="hp-footer-nav">
+            <Link to="/" className="aktif"><Home size={18} /> Beranda</Link>
+            <Link to="/laporan-saya"><FileText size={18} /> Laporan Saya</Link>
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
+              <HelpCircle size={18} /> Bantuan
+            </a>
+          </nav>
+        </div>
+      )}
     </footer>
   )
 }

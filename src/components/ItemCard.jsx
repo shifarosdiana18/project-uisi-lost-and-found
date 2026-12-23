@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { Tag, CalendarDays } from 'lucide-react'
 
 const LABEL = {
   hilang: 'Hilang',
@@ -19,8 +20,8 @@ export default function ItemCard({ item }) {
           {LABEL[item.status]}
         </span>
         <h3>{item.nama_barang}</h3>
-        <p>{item.lokasi}</p>
-        <small>{item.tanggal}</small>
+        <p><Tag size={12} className="hp-ikon" /> {item.lokasi}</p>
+        <small><CalendarDays size={12} className="hp-ikon" /> {item.tanggal}</small>
       </div>
     </Link>
   )
