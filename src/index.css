@@ -7062,3 +7062,11 @@ textarea.pg-input { resize: vertical; min-height: 120px; }
   .landing .filter-bar, .filter-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
   .landing .filter-bar > *, .filter-bar > * { grid-column: 1 / -1 !important; width: 100% !important; min-width: 0 !important; }
 }
+
+@media (max-width: 800px) {
+  /* Hero setinggi foto latar, supaya judul "Tentang" tidak menimpa foto */
+  .landing:not(.dashboard) .hero-landing { min-height: 100vh; min-height: 100lvh; }
+
+  /* Tulisan "Semua Kampus" tidak terpotong */
+  .landing .filter-kampus, .filter-kampus { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) !important; }
+}
