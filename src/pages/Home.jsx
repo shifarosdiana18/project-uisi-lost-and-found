@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowRight, X, CloudUpload, CalendarDays,
   ShieldCheck, Zap, Users, Mail, FileText, Search, CheckCircle2,
-  MapPin, LayoutGrid, CircleCheck, TrendingUp, PackageOpen,
+  MapPin, LayoutGrid, CircleCheck, TrendingUp, PackageOpen, Megaphone, ChevronDown,
 } from 'lucide-react'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from '../context/AuthContext'
@@ -35,12 +35,16 @@ function tglTampil(s) {
   return `${Number(d)} ${BULAN_PENDEK[Number(m) - 1]} ${y}`
 }
 
+// Foto hero dashboard versi HP (file ada di folder public)
+const FOTO_HERO = ['/Kampus.jpg', '/Laporan.jpg', '/bg-mobile.jpg']
+
 // Kotak filter berikon
 function Pilih({ ikon: Ikon, children }) {
   return (
     <div className="pilih">
       <Ikon size={18} />
       {children}
+      <ChevronDown size={14} className="hp-panah" />
     </div>
   )
 }
@@ -92,6 +96,7 @@ export default function Home() {
   const location = useLocation()
   const navigate = useNavigate()
   useParallax()
+  const [slide, setSlide] = useState(0)
   const [searchParams, setSearchParams] = useSearchParams()
 
   const tamu = !user || recovery
@@ -281,6 +286,11 @@ export default function Home() {
       {/* Hero dashboard (hanya pengguna login) */}
       {!tamu && (
         <section className="hero-dash">
+          <div
+            className="hp-hero-foto"
+            style={{ backgroundImage: `url(${FOTO_HERO[slide]})` }}
+            aria-hidden="true"
+          />
           <div className="hero-dash-isi">
             <h1>LOST &amp; FOUND</h1>
             <h2>Hai, Sobat UISI!</h2>
@@ -297,8 +307,20 @@ export default function Home() {
               dan bantu sesama warga UISI!
             </p>
             <button type="button" className="hero-dash-btn" onClick={bukaLapor}>
-              <CloudUpload size={20} /> Lapor Kehilangan <ArrowRight size={18} />
+              <CloudUpload size={20} className="hp-sembunyi" />
+              <Megaphone size={20} className="hp-ikon" /> Lapor Kehilangan <ArrowRight size={18} />
             </button>
+          </div>
+          <div className="hp-titik">
+            {FOTO_HERO.map((f, i) => (
+              <button
+                type="button"
+                key={f}
+                className={i === slide ? 'aktif' : ''}
+                onClick={() => setSlide(i)}
+                aria-label={`Foto ${i + 1}`}
+              />
+            ))}
           </div>
         </section>
       )}
