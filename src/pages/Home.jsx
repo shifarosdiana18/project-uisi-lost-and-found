@@ -15,6 +15,7 @@ import KalenderRentang from '../components/KalenderRentang'
 import PengumumanBeranda from '../components/PengumumanBeranda' // PENGUMUMAN
 import FaqBerjalan from '../components/FaqBerjalan'
 import useParallax from '../lib/useParallax'
+import EfekScroll from '../components/EfekScroll'
 
 // Tanggal lokal (bukan UTC) supaya tidak meleset sehari di WIB
 function tglLokal(d) {
@@ -251,6 +252,7 @@ export default function Home() {
   return (
     <div className={tamu ? 'landing' : 'landing dashboard'}>
       <div className="landing-bg" />
+      {tamu && <EfekScroll />}
 
       {/* Hero (hanya tamu) */}
       {tamu && (

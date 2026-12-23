@@ -7029,3 +7029,11 @@ textarea.pg-input { resize: vertical; min-height: 120px; }
   .lb-halaman { margin: 0; max-width: none; }
   .lb-halaman .lb-kartu { border-radius: 0; }
 }
+/* Kartu terangkat saat disentuh kursor */
+.info-langkah-item, .info-faq-item, .info-gambar {
+  transition: transform 1.5s ease, box-shadow 1.5s ease;
+}
+.info-langkah-item:hover, .info-faq-item:hover, .info-gambar:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(30, 58, 95, 0.18);
+}
