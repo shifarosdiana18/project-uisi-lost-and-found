@@ -7037,3 +7037,28 @@ textarea.pg-input { resize: vertical; min-height: 120px; }
   transform: translateY(-6px);
   box-shadow: 0 14px 30px rgba(30, 58, 95, 0.18);
 }
+/* ===== Perapian tampilan HP ===== */
+@media (max-width: 800px) {
+  section[id] { scroll-margin-top: 76px; }
+
+  /* Hero: tulisan outline tidak lagi menabrak judul */
+  .landing .hero-outline { display: none; }
+  .landing .hero-judul { padding: 0; }
+
+  /* Judul bagian lebih ringkas */
+  .landing .info-tentang h2,
+  .landing .info-panduan h2 { font-size: 1.4rem !important; line-height: 1.3 !important; }
+  .landing .barang-judul { font-size: 1.5rem !important; }
+
+  /* Tombol kampus: tiga sama lebar, satu baris */
+  .landing .filter-kampus, .filter-kampus {
+    display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important;
+  }
+  .landing .filter-kampus button, .filter-kampus button {
+    width: 100% !important; min-width: 0 !important; padding: 8px 2px !important; font-size: 0.75rem !important;
+  }
+
+  /* Filter: satu per baris supaya teks pilihan terbaca utuh */
+  .landing .filter-bar, .filter-bar { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  .landing .filter-bar > *, .filter-bar > * { grid-column: 1 / -1 !important; width: 100% !important; min-width: 0 !important; }
+}
