@@ -173,6 +173,11 @@ export default function Home() {
   // Scroll ke #tentang / #panduan / #faq / #pengumuman / #daftar-barang (aman dari hash token)
   useEffect(() => {
     if (location.hash && !location.hash.includes('access_token')) {
+      // Di HP hero tamu disembunyikan, jadi #beranda berarti paling atas
+      if (location.hash === '#beranda') {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+        return
+      }
       try {
         const el = document.querySelector(location.hash)
         if (el) el.scrollIntoView({ behavior: 'smooth' })
@@ -255,7 +260,7 @@ export default function Home() {
     : `${tglTampil(dari)} - ${tglTampil(sampai)}`
 
   return (
-    <div className={tamu ? 'landing' : 'landing dashboard'}>
+    <div className={tamu ? 'landing hp' : 'landing dashboard hp'}>
       <div className="landing-bg" />
       {tamu && <EfekScroll />}
 
@@ -283,9 +288,9 @@ export default function Home() {
         </section>
       )}
 
-      {/* Hero dashboard (hanya pengguna login) */}
-      {!tamu && (
-        <section className="hero-dash">
+      {/* Hero dashboard: pengguna login, dan tamu khusus di HP */}
+      {(
+        <section className={tamu ? 'hero-dash hp-saja' : 'hero-dash'}>
           <div
             className="hp-hero-foto"
             style={{ backgroundImage: `url(${FOTO_HERO[slide]})` }}
@@ -306,7 +311,7 @@ export default function Home() {
               Satu laporan darimu bisa menjadi kabar baik bagi orang lain. Mari saling peduli
               dan bantu sesama warga UISI!
             </p>
-            <button type="button" className="hero-dash-btn" onClick={bukaLapor}>
+            <button type="button" className="hero-dash-btn" onClick={tamu ? () => setSearchParams({ auth: 'masuk' }) : bukaLapor}>
               <CloudUpload size={20} className="hp-sembunyi" />
               <Megaphone size={20} className="hp-ikon" /> Lapor Kehilangan <ArrowRight size={18} />
             </button>
