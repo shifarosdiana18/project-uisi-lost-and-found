@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
-  Mail, Phone, MapPin, Clock, Home, FileText, HelpCircle, ArrowUp,
+  Mail, Phone, MapPin, Clock, Home, FileText, HelpCircle, ArrowUp, LogIn,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 
@@ -64,12 +64,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="footer-bawah">
-        &copy; {new Date().getFullYear()} UISI Lost &amp; Found. Universitas Internasional Semen Indonesia.
-      </div>
-
-      {/* Footer ringkas: hanya tampil di HP, di dashboard */}
-      {!tamu && (
+      {/* Footer ringkas: hanya tampil di HP, di beranda */}
+      {(
         <div className="hp-footer">
           <div className="hp-footer-atas">
             <div className="hp-footer-logo">
@@ -93,13 +89,21 @@ export default function Footer() {
           </div>
           <nav className="hp-footer-nav">
             <Link to="/" className="aktif"><Home size={18} /> Beranda</Link>
-            <Link to="/laporan-saya"><FileText size={18} /> Laporan Saya</Link>
+            {tamu ? (
+              <Link to="/?auth=masuk"><LogIn size={18} /> Masuk</Link>
+            ) : (
+              <Link to="/laporan-saya"><FileText size={18} /> Laporan Saya</Link>
+            )}
             <a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer">
               <HelpCircle size={18} /> Bantuan
             </a>
           </nav>
         </div>
       )}
+
+      <div className="footer-bawah">
+        &copy; {new Date().getFullYear()} UISI Lost &amp; Found. Universitas Internasional Semen Indonesia.
+      </div>
     </footer>
   )
 }
