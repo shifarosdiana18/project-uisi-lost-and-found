@@ -116,6 +116,8 @@ export default function Navbar() {
           <Link to="/#beranda" className={aktif('#beranda')}>Beranda</Link>
           <Link to="/#tentang" className={aktif('#tentang')}>Tentang</Link>
           <Link to="/#panduan" className={aktif('#panduan')}>Panduan</Link>
+          <Link to="/?auth=masuk" className="hp-ikon">Masuk</Link>
+          <Link to="/?auth=daftar" className="hp-ikon">Daftar</Link>
         </nav>
 
         <div className="nav-aksi">
